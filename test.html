@@ -1,0 +1,1067 @@
+<!doctype html>
+<html lang="fa" class="h-full">
+ <head>
+  <!-- متا تگ‌های اصلی -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- عنوان صفحه -->
+  <title>mohammadreza dargahi</title>
+  <!-- اسکریپت Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <!-- اسکریپت Element SDK -->
+  <script src="/_sdk/element_sdk.js"></script>
+  <!-- لینک فونت Vazirmatn از گوگل فونتز -->
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- استایل‌های اصلی CSS -->
+  <style>
+    * {
+      scroll-behavior: smooth;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --neon-cyan: #00f5ff;
+      --neon-pink: #0055ff;
+      --neon-green: #00ff88;
+      --neon-purple: #8b5cf6;
+      --neon-orange: #ff6b35;
+      --bg-dark: #0a0a0f;
+      --bg-light: #f0f4f8;
+      --surface-dark: #12121a;
+      --surface-light: #ffffff;
+      --text-dark: #e0e0e0;
+      --text-light: #1a1a2e;
+      --text-light-darker: #0d0d1a;
+    }
+
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      direction: rtl;
+      background: var(--bg-dark);
+      color: var(--text-dark);
+      transition: all 0.5s ease;
+      margin: 0;
+    }
+
+    .dark {
+      --bg: var(--bg-dark);
+      --surface: var(--surface-dark);
+      --text: var(--text-dark);
+    }
+
+    .light {
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --text: var(--text-light-darker);
+    }
+
+    .light body {
+      background: var(--bg-light);
+      color: var(--text-light-darker);
+    }
+
+    .light * {
+      color: var(--text-light-darker) !important;
+    }
+
+    .neon-text {
+      text-shadow: 0 0 10px var(--neon-cyan), 0 0 20px var(--neon-cyan), 0 0 40px var(--neon-cyan);
+    }
+
+    .neon-text-pink {
+      text-shadow: 0 0 10px var(--neon-pink), 0 0 20px var(--neon-pink), 0 0 40px var(--neon-pink);
+    }
+
+    .neon-border {
+      box-shadow: 0 0 5px var(--neon-cyan), 0 0 10px var(--neon-cyan), inset 0 0 5px rgba(0,245,255,0.1);
+      border: 1px solid var(--neon-cyan);
+    }
+
+    .glass-card {
+      background: rgba(18,18,26,0.8);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(0,245,255,0.2);
+      border-radius: 1rem;
+    }
+
+    .light .glass-card {
+      background: rgba(255,255,255,0.9);
+      border: 1px solid rgba(0,245,255,0.3);
+    }
+
+    .grid-bg {
+      background: linear-gradient(135deg, #0a0a0f 0%, #1a0a2e 25%, #0f0a1e 50%, #0a0a0f 75%, #1a0a2e 100%);
+      background-size: 400% 400%;
+      animation: gradient-shift 15s ease infinite;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @keyframes gradient-shift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .grid-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: 
+        radial-gradient(circle at 20% 50%, rgba(0,245,255,0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(255,0,255,0.06) 0%, transparent 50%),
+        radial-gradient(circle at 40% 20%, rgba(0,255,136,0.05) 0%, transparent 50%);
+      animation: blob-move 20s ease-in-out infinite;
+    }
+
+    @keyframes blob-move {
+      0%, 100% { transform: translate(0,0) scale(1); }
+      25% { transform: translate(30px,-20px) scale(1.1); }
+      50% { transform: translate(-20px,30px) scale(0.9); }
+      75% { transform: translate(-30px,-30px) scale(1.05); }
+    }
+
+    .grid-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent 0%, rgba(0,245,255,0.03) 50%, transparent 100%);
+      animation: wave-move 8s linear infinite;
+    }
+
+    @keyframes wave-move {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    .light .grid-bg {
+      background: linear-gradient(135deg, #f0f4f8 0%, #e6f0ff 25%, #f5e6ff 50%, #f0f4f8 75%, #e6f0ff 100%);
+    }
+
+    .section {
+      min-height: 100vh;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
+
+    .main-wrapper {
+      scroll-snap-type: y mandatory;
+      overflow-y: scroll;
+      height: 100vh;
+    }
+
+    .skill-bar {
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink));
+      box-shadow: 0 0 10px var(--neon-cyan);
+      transition: width 1.5s ease-out;
+    }
+
+    .project-card {
+      transition: all 0.4s cubic-bezier(0.175,0.885,0.32,1.275);
+      border-radius: 1rem;
+      overflow: hidden;
+    }
+
+    .project-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 0 30px var(--neon-cyan), 0 0 60px rgba(0,245,255,0.3);
+    }
+
+    /* ─── فقط عکس تار می‌شود ─── */
+    .photo-blur-wrapper {
+      filter: blur(6px) brightness(0.75);
+      transition: filter 0.4s ease;
+    }
+
+    .project-card:hover .photo-blur-wrapper {
+      filter: blur(3px) brightness(0.9);
+    }
+
+    .photo-blur-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .coming-soon-badge {
+      background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple));
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: 600;
+      color: white;
+      display: inline-block;
+      animation: pulse-glow 2s infinite;
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 10px var(--neon-pink); }
+      50% { box-shadow: 0 0 30px var(--neon-pink), 0 0 50px var(--neon-purple); }
+    }
+
+    .float-animation {
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    .fade-in, .fade-in-left, .fade-in-right, .scale-in {
+      opacity: 0;
+      transition: all 0.8s cubic-bezier(0.175,0.885,0.32,1.275);
+    }
+
+    .fade-in.visible, .fade-in-left.visible, .fade-in-right.visible, .scale-in.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    .fade-in-left  { transform: translateX(-50px); }
+    .fade-in-right { transform: translateX(50px); }
+    .scale-in      { transform: scale(0.8); }
+
+    .nav-link {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink));
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .btn-neon {
+      position: relative;
+      overflow: hidden;
+      background: transparent;
+      border: 2px solid var(--neon-cyan);
+      color: var(--neon-cyan);
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .btn-neon::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: -1;
+    }
+
+    .btn-neon:hover {
+      color: white;
+      box-shadow: 0 0 30px var(--neon-cyan);
+    }
+
+    .btn-neon:hover::before {
+      opacity: 1;
+    }
+
+    .theme-toggle {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 1000;
+      width: 60px;
+      height: 30px;
+      border-radius: 15px;
+      background: linear-gradient(90deg, #1a1a2e, #0a0a0f);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 2px solid var(--neon-cyan);
+    }
+
+    .theme-toggle::after {
+      content: '🌙';
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--neon-cyan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      transition: all 0.3s ease;
+    }
+
+    .light .theme-toggle {
+      background: linear-gradient(90deg, #e0e0e0, #f0f4f8);
+    }
+
+    .light .theme-toggle::after {
+      content: '☀️';
+      right: auto;
+      left: 2px;
+    }
+
+    .cyber-line {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
+      margin: 20px 0;
+    }
+
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: var(--neon-cyan);
+      border-radius: 50%;
+      animation: float 3s ease-in-out infinite;
+      opacity: 0.6;
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(10px); }
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg-dark);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--neon-cyan), var(--neon-pink));
+      border-radius: 4px;
+    }
+
+    .light ::-webkit-scrollbar-track {
+      background: var(--bg-light);
+    }
+
+    .project-card a, .project-card button {
+      pointer-events: auto;
+    }
+  </style>
+</head>
+
+<body class="h-full dark">
+
+  <!-- Theme Toggle -->
+  <div class="theme-toggle" id="themeToggle" role="button" aria-label="تغییر تم"></div>
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 right-0 left-0 z-50 glass-card py-4 px-6">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+      <div class="hidden md:flex gap-8">
+        <a href="#hero" class="nav-link font-medium hover:text-cyan-400 transition-colors">معرفی من</a>
+        <a href="#wordpress" class="nav-link font-medium hover:text-cyan-400 transition-colors">سایت وردپرس</a>
+        <a href="#ui" class="nav-link font-medium hover:text-cyan-400 transition-colors">طراحی UI</a>
+        <a href="#ai" class="nav-link font-medium hover:text-cyan-400 transition-colors">نرم افزار های پایتون</a>
+        <a href="#crm" class="nav-link font-medium hover:text-cyan-400 transition-colors">CRM</a>
+        <a href="#telegram" class="nav-link font-medium hover:text-cyan-400 transition-colors">ربات تلگرام</a>
+      </div>
+      <button class="md:hidden text-2xl" id="mobileMenuBtn">☰</button>
+    </div>
+
+    <div class="hidden md:hidden flex-col gap-4 mt-4 pb-4" id="mobileMenu">
+      <a href="#hero" class="nav-link font-medium hover:text-cyan-400 transition-colors">معرفی من</a>
+      <a href="#wordpress" class="nav-link font-medium hover:text-cyan-400 transition-colors">سایت وردپرس</a>
+      <a href="#ui" class="nav-link font-medium hover:text-cyan-400 transition-colors">طراحی UI</a>
+      <a href="#ai" class="nav-link font-medium hover:text-cyan-400 transition-colors">نرم افزار های پایتون</a>
+      <a href="#crm" class="nav-link font-medium hover:text-cyan-400 transition-colors">CRM</a>
+      <a href="#telegram" class="nav-link font-medium hover:text-cyan-400 transition-colors">ربات تلگرام</a>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-wrapper h-full" id="mainWrapper">
+
+    <!-- Hero Section -->
+    <section id="hero" class="section grid-bg relative flex items-center justify-center px-4 pt-20 pb-10">
+      <div class="max-w-7xl w-full mx-auto grid lg:grid-cols-2 gap-12 items-center">
+        <div class="fade-in-left">
+          <p class="text-cyan-400 font-medium mb-2 tracking-widest">سلام من</p>
+          <h1 class="text-4xl md:text-6xl font-bold mb-4 neon-text" id="heroTitle">محمد رضا درگاهی خانقاه</h1>
+          <p class="text-lg opacity-80 mb-8 leading-relaxed" id="heroDescription">
+
+
+            طراح وب با تجربه بیش از 2 سال در توسعه و پیاده‌سازی وبسایت‌ها و برنامه‌های تحت وب و ویندوز هستم. 
+            مسلط  به زبان‌های برنامه‌نویسی مانند HTML، CSS و Python   . 
+آشنایی کامل با فریمورک‌های پردازش تصویر و هوش مصنوعی .
+آشنایی با قطعات و تجهیزات شبکه و کامپیوتر.
+          </p>
+
+          <div class="flex flex-wrap gap-4 mb-10">
+<!-- دکمه مشخصات کامل -->
+<a href="Resume.html" class="btn-neon px-8 py-3 rounded-lg font-semibold tracking-wider" id="fullProfileBtn">
+    مشخصات کامل من
+</a>
+
+<!-- دکمه تماس با من -->
+<a href="tel:+989931802093" class="btn-neon px-8 py-3 rounded-lg font-semibold tracking-wider" id="contactBtn">
+    تماس با من
+</a>          </div>
+
+          <div class="mt-12 space-y-6">
+            <h3 class="text-lg mb-6 text-cyan-400 font-bold">جدول مهارت‌ها</h3>
+
+            <div class="skill-item fade-in" style="transition-delay: 0.1s">
+              <div class="flex justify-between mb-2">
+                <span class="font-medium">طراحی سایت وردپرسی</span>
+                <span class="text-cyan-400 font-bold">100%</span>
+              </div>
+              <div class="h-2 rounded-full bg-gray-800 overflow-hidden">
+                <div class="skill-bar h-full rounded-full" style="width:0" data-width="100%"></div>
+              </div>
+            </div>
+
+            <div class="skill-item fade-in" style="transition-delay: 0.2s">
+              <div class="flex justify-between mb-2">
+                <span class="font-medium">طراحی سایت کدنویسی</span>
+                <span class="text-cyan-400 font-bold">40%</span>
+              </div>
+              <div class="h-2 rounded-full bg-gray-800 overflow-hidden">
+                <div class="skill-bar h-full rounded-full" style="width:0" data-width="40%"></div>
+              </div>
+            </div>
+
+            <div class="skill-item fade-in" style="transition-delay: 0.3s">
+              <div class="flex justify-between mb-2">
+                <span class="font-medium">طراحی UI وبسایت</span>
+                <span class="text-cyan-400 font-bold">50%</span>
+              </div>
+              <div class="h-2 rounded-full bg-gray-800 overflow-hidden">
+                <div class="skill-bar h-full rounded-full" style="width:0" data-width="50%"></div>
+              </div>
+            </div>
+
+            <div class="skill-item fade-in" style="transition-delay: 0.4s">
+              <div class="flex justify-between mb-2">
+                <span class="font-medium">هوش مصنوعی و پردازش تصویر</span>
+                <span class="text-cyan-400 font-bold">80%</span>
+              </div>
+              <div class="h-2 rounded-full bg-gray-800 overflow-hidden">
+                <div class="skill-bar h-full rounded-full" style="width:0" data-width="80%"></div>
+              </div>
+            </div>
+
+            <div class="skill-item fade-in" style="transition-delay: 0.5s">
+              <div class="flex justify-between mb-2">
+                <span class="font-medium">توسعه CRM</span>
+                <span class="text-cyan-400 font-bold">60%</span>
+              </div>
+              <div class="h-2 rounded-full bg-gray-800 overflow-hidden">
+                <div class="skill-bar h-full rounded-full" style="width:0" data-width="60%"></div>
+              </div>
+            </div>
+
+            <div class="skill-item fade-in" style="transition-delay: 0.6s">
+              <div class="flex justify-between mb-2">
+                <span class="font-medium">توسعه ربات تلگرام</span>
+                <span class="text-cyan-400 font-bold">90%</span>
+              </div>
+              <div class="h-2 rounded-full bg-gray-800 overflow-hidden">
+                <div class="skill-bar h-full rounded-full" style="width:0" data-width="90%"></div>
+              </div>
+            </div>
+
+            <div class="skill-item fade-in" style="transition-delay: 0.7s">
+              <div class="flex justify-between mb-2">
+                <span class="font-medium">آشنایی با انواع قطعات کامپیوتر و شبکه</span>
+                <span class="text-cyan-400 font-bold">100%</span>
+              </div>
+              <div class="h-2 rounded-full bg-gray-800 overflow-hidden">
+                <div class="skill-bar h-full rounded-full" style="width:0" data-width="100%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fade-in-right flex justify-center">
+          <div class="relative">
+            <div class="absolute -inset-4 rounded-full neon-border opacity-50 animate-pulse"></div>
+            <div class="absolute -inset-8 rounded-full border border-pink-500/30 animate-spin" style="animation-duration:20s"></div>
+            <div class="w-96 h-96 md:w-[500px] md:h-[500px] rounded-full glass-card neon-border flex items-center justify-center float-animation overflow-hidden">
+              <img src="C:\Users\MetaPc\Desktop\New folder (8)\IMG_20260220_190019_334.jpg" alt="عکس من" class="w-full h-full object-cover">
+            </div>
+            <div class="particle" style="top:10%;left:0;animation-delay:0s"></div>
+            <div class="particle" style="top:30%;right:0;animation-delay:1s;background:var(--neon-pink)"></div>
+            <div class="particle" style="bottom:20%;left:10%;animation-delay:2s"></div>
+            <div class="particle" style="bottom:40%;right:10%;animation-delay:0.5s;background:var(--neon-green)"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-indicator text-cyan-400">
+        <div class="flex flex-col items-center gap-2">
+          <span class="text-xs tracking-widest">اسکرول کنید</span>
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wordpress Section -->
+    <section id="wordpress" class="section grid-bg relative flex items-center justify-center px-4 py-20">
+      <div class="max-w-7xl w-full mx-auto">
+        <div class="text-center mb-12 fade-in">
+          <h2 class="text-3xl md:text-5xl font-bold neon-text mb-4" id="wordpressTitle">سایت‌های وردپرسی</h2>
+          <div class="cyber-line max-w-md mx-auto"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+
+          <a href="https://behsanat.com/" class="project-card glass-card rounded-xl overflow-hidden scale-in cursor-pointer block" style="transition-delay:0.1s">
+            <div class="aspect-video">
+              <img src="C:\Users\MetaPc\Desktop\New folder (8)\behsanat.com_.png" alt="behsanat">
+            </div>
+            <div class="p-4">
+              <h3 class="font-semibold text-cyan-400">behsanat</h3>
+              <p class="text-sm opacity-60 mt-1">سایت فروشگاهی</p>
+            </div>
+          </a>
+
+          <a href="https://ardkar.com/" class="project-card glass-card rounded-xl overflow-hidden scale-in cursor-pointer block" style="transition-delay:0.15s">
+            <div class="aspect-video">
+              <img src="C:\Users\MetaPc\Desktop\New folder (8)\2.png" alt="ardkar">
+            </div>
+            <div class="p-4">
+              <h3 class="font-semibold text-cyan-400">ardkar</h3>
+              <p class="text-sm opacity-60 mt-1">سایت فروشگاهی</p>
+            </div>
+          </a>
+
+          <a href="https://iranradiatorzarei.com/" class="project-card glass-card rounded-xl overflow-hidden scale-in cursor-pointer block" style="transition-delay:0.2s">
+            <div class="aspect-video">
+              <img src="C:\Users\MetaPc\Desktop\New folder (8)\3.png" alt="iran radiator zarei">
+            </div>
+            <div class="p-4">
+              <h3 class="font-semibold text-cyan-400">iran radiator zarei</h3>
+              <p class="text-sm opacity-60 mt-1">سایت فروشگاهی</p>
+            </div>
+          </a>
+
+          <a href="https://yeganegift.com/" class="project-card glass-card rounded-xl overflow-hidden scale-in cursor-pointer block" style="transition-delay:0.25s">
+            <div class="aspect-video">
+              <img src="C:\Users\MetaPc\Desktop\New folder (8)\4.png" alt="yeganegift">
+            </div>
+            <div class="p-4">
+              <h3 class="font-semibold text-cyan-400">yeganegift</h3>
+              <p class="text-sm opacity-60 mt-1">سایت فروشگاهی</p>
+            </div>
+          </a>
+
+          <a href="https://rbox.ir/" class="project-card glass-card rounded-xl overflow-hidden scale-in cursor-pointer block" style="transition-delay:0.3s">
+            <div class="aspect-video">
+              <img src="C:\Users\MetaPc\Desktop\New folder (8)\5.png" alt="rbox">
+            </div>
+            <div class="p-4">
+              <h3 class="font-semibold text-cyan-400">rbox</h3>
+              <p class="text-sm opacity-60 mt-1">سایت فروشگاهی</p>
+            </div>
+          </a>
+
+          <a href="https://toyoone.com/" class="project-card glass-card rounded-xl overflow-hidden scale-in cursor-pointer block" style="transition-delay:0.35s">
+            <div class="aspect-video">
+              <img src="C:\Users\MetaPc\Desktop\New folder (8)\6.png" alt="toyoone">
+            </div>
+            <div class="p-4">
+              <h3 class="font-semibold text-cyan-400">toyoone</h3>
+              <p class="text-sm opacity-60 mt-1">سایت فروشگاهی</p>
+            </div>
+          </a>
+
+          <!-- کارت‌های در حال طراحی - چیدمان عمودی، فقط عکس تار -->
+          <div class="project-card glass-card rounded-xl overflow-hidden scale-in" style="transition-delay:0.4s">
+            <div class="photo-blur-wrapper aspect-video">
+              <img src="C:\Users\MetaPc\Desktop\New folder (8)\7.png" alt="فراز دیجیتال">
+            </div>
+            <div class="p-4">
+              <h3 class="font-semibold text-cyan-400">فراز دیجیتال</h3>
+              <p class="text-sm opacity-60 mt-1">سایت شرکتی</p>
+              <div class="mt-3">
+                <span class="coming-soon-badge text-sm">در حال طراحی...</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-card glass-card rounded-xl overflow-hidden scale-in" style="transition-delay:0.45s">
+            <div class="photo-blur-wrapper aspect-video">
+              <img src="C:\Users\MetaPc\Desktop\New folder (8)\8.jpg" alt=" اتوگالری کارلوکس ">
+            </div>
+            <div class="p-4">
+              <h3 class="font-semibold text-cyan-400"> اتوگالری کارلوکس</h3>
+              <p class="text-sm opacity-60 mt-1">سایت شرکتی </p>
+              <div class="mt-3">
+                <span class="coming-soon-badge text-sm">در حال طراحی...</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-card glass-card rounded-xl overflow-hidden scale-in" style="transition-delay:0.5s">
+            <div class="photo-blur-wrapper aspect-video">
+              <img src="C:\Users\MetaPc\Desktop\New folder (8)\9.png" alt="ryzn" >
+            </div>
+            <div class="p-4">
+              <h3 class="font-semibold text-cyan-400">رایان سازان </h3>
+              <p class="text-sm opacity-60 mt-1">سایت شرکتی </p>
+              <div class="mt-3">
+                <span class="coming-soon-badge text-sm">در حال طراحی...</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-card glass-card rounded-xl overflow-hidden scale-in" style="transition-delay:0.55s">
+            <div class="photo-blur-wrapper aspect-video">
+              <img src="C:\Users\MetaPc\Desktop\New folder (8)\10.png" alt=" چهارپایه">
+            </div>
+            <div class="p-4">
+              <h3 class="font-semibold text-cyan-400"> چهارپایه</h3>
+              <p class="text-sm opacity-60 mt-1">سایت شرکتی</p>
+              <div class="mt-3">
+                <span class="coming-soon-badge text-sm">در حال طراحی...</span>
+              </div>
+            </div>
+          </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+
+
+
+
+
+    <!-- UI Section -->
+    <section id="ui" class="section grid-bg relative flex items-center justify-center px-4 py-20">
+      <div class="max-w-7xl w-full mx-auto">
+        <div class="text-center mb-12 fade-in">
+          <h2 class="text-3xl md:text-5xl font-bold neon-text-pink mb-4" id="uiTitle">نمونه کار UI</h2>
+          <div class="cyber-line max-w-md mx-auto" style="background:linear-gradient(90deg,transparent,var(--neon-pink),transparent)"></div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+
+
+
+        <a href="ui1.html"
+          target="_blank"
+          class="project-card glass-card rounded-xl overflow-hidden scale-in cursor-pointer block"
+          style="width:100%;display:block;text-decoration:none;">
+
+            <div class="aspect-square" style="width:100%;">
+                <img src="C:\Users\MetaPc\Desktop\New folder (8)\ui\ui1.png"
+                    alt="داشبورد اداری"
+                    style="width:100%;display:block;">
+            </div>
+
+            <div class="p-4" style="padding:16px;">
+                <h3 style="font-weight:600;color:#72aff4;margin:0;"> رایان خودرو</h3>
+            </div>
+        </a>
+
+
+        <a href="ui2.html"
+          target="_blank"
+          class="project-card glass-card rounded-xl overflow-hidden scale-in cursor-pointer block"
+          style="width:100%;display:block;text-decoration:none;">
+
+            <div class="aspect-square" style="width:100%;">
+                <img src="C:\Users\MetaPc\Desktop\New folder (8)\ui\ui2.jpg"
+                    alt="داشبورد اداری"
+                    style="width:100%;display:block;">
+            </div>
+
+            <div class="p-4" style="padding:16px;">
+                <h3 style="font-weight:600;color:#72aff4;margin:0;"> آرباکس </h3>
+            </div>
+        </a>
+
+
+
+
+
+        <a href="ui3.html"
+          target="_blank"
+          class="project-card glass-card rounded-xl overflow-hidden scale-in cursor-pointer block"
+          style="width:100%;display:block;text-decoration:none;">
+
+            <div class="aspect-square" style="width:100%;">
+                <img src="C:\Users\MetaPc\Desktop\New folder (8)\ui\ui3.jpg"
+                    alt="داشبورد اداری"
+                    style="width:100%;display:block;">
+            </div>
+
+            <div class="p-4" style="padding:16px;">
+                <h3 style="font-weight:600;color:#72aff4;margin:0;"> آرگان کافی </h3>
+            </div>
+        </a>
+
+
+
+
+        <a href="ui4.html"
+          target="_blank"
+          class="project-card glass-card rounded-xl overflow-hidden scale-in cursor-pointer block"
+          style="width:100%;display:block;text-decoration:none;">
+
+            <div class="aspect-square" style="width:100%;">
+                <img src="C:\Users\MetaPc\Desktop\New folder (8)\ui\ui4.jpg"
+                    alt="داشبورد اداری"
+                    style="width:100%;display:block;">
+            </div>
+
+            <div class="p-4" style="padding:16px;">
+                <h3 style="font-weight:600;color:#72aff4;margin:0;"> عینک اردیبهشت </h3>
+            </div>
+        </a>
+
+
+
+
+        
+
+        <a href="ui5.html"
+          target="_blank"
+          class="project-card glass-card rounded-xl overflow-hidden scale-in cursor-pointer block"
+          style="width:100%;display:block;text-decoration:none;">
+
+            <div class="aspect-square" style="width:100%;">
+                <img src="C:\Users\MetaPc\Desktop\New folder (8)\ui\ui5.jpg"
+                    alt="داشبورد اداری"
+                    style="width:100%;display:block;">
+            </div>
+
+            <div class="p-4" style="padding:16px;">
+                <h3 style="font-weight:600;color:#72aff4;margin:0;"> تویو وان</h3>
+            </div>
+        </a>
+
+
+          <!-- کارت‌های در حال طراحی UI -->
+          <div class="project-card glass-card rounded-xl overflow-hidden scale-in" style="transition-delay:0.3s">
+            <div class="photo-blur-wrapper aspect-square">
+              <img src="C:\Users\MetaPc\Desktop\New folder (8)\9.png" alt="ryzn" >              
+            </div>
+            <div class="p-4">
+              <h3 class="font-semibold text-pink-400"> رایان سازان</h3>
+              <div class="mt-3">
+                <span class="coming-soon-badge text-sm">در حال طراحی...</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-card glass-card rounded-xl overflow-hidden scale-in" style="transition-delay:0.35s">
+            <div class="photo-blur-wrapper aspect-square">
+              <img src="C:\Users\MetaPc\Desktop\New folder (8)\10.png" alt=" ">
+            </div>
+            <div class="p-4">
+              <h3 class="font-semibold text-pink-400"> گالری ساعت </h3>
+              <div class="mt-3">
+                <span class="coming-soon-badge text-sm">در حال طراحی...</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-card glass-card rounded-xl overflow-hidden scale-in" style="transition-delay:0.4s">
+            <div class="photo-blur-wrapper aspect-square">
+              <img src="C:\Users\MetaPc\Desktop\New folder (8)\10.png" alt=" ">
+            </div>
+            <div class="p-4">
+              <h3 class="font-semibold text-pink-400"> فندک محسنی</h3>
+              <div class="mt-3">
+                <span class="coming-soon-badge text-sm">در حال طراحی...</span>
+              </div>
+            </div>
+          </div>
+
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+
+
+
+    <!-- AI Section -->
+    <section id="ai" class="section grid-bg relative flex items-center justify-center px-4 py-20">
+      <div class="max-w-7xl w-full mx-auto">
+        <div class="text-center mb-12 fade-in">
+          <h2 class="text-3xl md:text-5xl font-bold mb-4" id="aiTitle" style="text-shadow:0 0 10px var(--neon-green),0 0 20px var(--neon-green),0 0 40px var(--neon-green)">
+            نرم‌افزار هوش مصنوعی
+          </h2>
+          <div class="cyber-line max-w-md mx-auto" style="background:linear-gradient(90deg,transparent,var(--neon-green),transparent)"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+
+          <div class="project-card glass-card rounded-2xl overflow-hidden scale-in" style="transition-delay:0.1s">
+            <div class="aspect-video">
+              <img src="C:\Users\MetaPc\Desktop\New folder (8)\ai\ai.png" alt="FaceLock " class="w-full h-full object-cover">
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-semibold text-green-400 mb-2"> </h3>
+              <p class="opacity-70 mb-4">
+              <h3 class="text-xl font-semibold text-green-400 mb-2"> FaceLock</h3>
+
+                FaceLock یک نرم‌افزار امنیتی پیشرفته برای ویندوز است که با استفاده از تشخیص چهره و تکنولوژی پردازش تصویر، ویندوز را به‌صورت خودکار قفل و باز می‌کند. .
+              </p>
+              <div class="flex flex-wrap gap-2 mb-4">
+                <span class="px-3 py-1 rounded-full text-xs bg-green-900/50 text-green-400 border border-green-400/30">TensorFlow</span>
+                <span class="px-3 py-1 rounded-full text-xs bg-green-900/50 text-green-400 border border-green-400/30">OpenCV</span>
+                <span class="px-3 py-1 rounded-full text-xs bg-green-900/50 text-green-400 border border-green-400/30">Python</span>
+              </div>
+<button 
+  class="btn-neon w-full py-3 rounded-lg text-sm"
+  style="border-color:var(--neon-green);color:var(--neon-green)"
+  onclick="window.open('FaceLock.html', '_blank')"
+>
+  مشاهده بیشتر
+</button>
+            </div>
+          </div>
+
+          <div class="project-card glass-card rounded-2xl overflow-hidden scale-in relative" style="transition-delay:0.2s">
+            <div class="photo-blur-wrapper aspect-video">
+              <img src="C:\Users\MetaPc\Desktop\New folder (8)\ai\ai2.jpg" alt=" AI">
+            </div>
+            <div class="p-6 relative z-10">
+              <h3 class="text-xl font-semibold text-green-400 mb-2">تشخیص بیماری  </h3>
+              <p class="opacity-70 mb-4">تشخیص بیماری های مختلف با استفاده از هوش مصنوعی و پردازش تصویر </p>
+              <div class="flex flex-wrap gap-2 mb-4">
+                <span class="px-3 py-1 rounded-full text-xs bg-green-900/50 text-green-400 border border-green-400/30">NLP</span>
+                <span class="px-3 py-1 rounded-full text-xs bg-green-900/50 text-green-400 border border-green-400/30">PyTorch</span>
+              </div>
+              <div class="mt-4">
+                <span class="coming-soon-badge text-sm">در حال طراحی...</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CRM Section -->
+    <section id="crm" class="section grid-bg relative flex items-center justify-center px-4 py-20">
+      <div class="max-w-7xl w-full mx-auto">
+        <div class="text-center mb-12 fade-in">
+          <h2 class="text-3xl md:text-5xl font-bold mb-4" id="crmTitle" style="text-shadow:0 0 10px var(--neon-orange),0 0 20px var(--neon-orange),0 0 40px var(--neon-orange)">
+             CRM
+          </h2>
+          <div class="cyber-line max-w-md mx-auto" style="background:linear-gradient(90deg,transparent,var(--neon-orange),transparent)"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+
+          <div class="project-card glass-card rounded-2xl p-8 scale-in" style="transition-delay:0.1s">
+            <div class="aspect-video mb-6">
+              <img src="C:\Users\MetaPc\Desktop\New folder (8)\crm\crm.png" alt=" CRM" class="w-full h-full object-cover rounded-xl">
+            </div>
+            <div class="flex items-start gap-4 mb-6">
+              <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center flex-shrink-0">
+                <span class="text-3xl">🏠</span>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold text-orange-400"> CRM املاک</h3>
+              </div>
+            </div>
+            <p class="opacity-70 mb-6 leading-relaxed">
+              CRM املاک یک سیستم مدیریت ارتباط با مشتری ویژه بازار املاک است که تمام فرآیندهای فروش، اجاره و مدیریت ملک را به‌صورت هوشمند و یکپارچه پوشش می‌دهد. این نرم‌افزار به مشاوران و شرکت‌های املاک کمک می‌کند تا لیستینگ‌ها، مشتریان، قراردادها و پیگیری‌ها را به سادگی مدیریت کنند و تجربه‌ای حرفه‌ای و سریع برای مشتریان ایجاد نمایند.
+            </p>
+            <div class="space-y-3">
+              <div class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-orange-400"></span><span class="text-sm"> پیگیری خودکار: یادآوری جلسات، تماس‌ها و پیام‌های مشتری</span></div>
+              <div class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-orange-400"></span><span class="text-sm">یکپارچگی کامل: مدیریت مشتری، ملک، قرارداد و پیگیری‌ها در یک سیستم  </span></div>
+              <div class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-orange-400"></span><span class="text-sm"> دسترسی چندکاربره: نقش‌های مختلف برای مدیر، مشاور و کاربر عادی</span></div>
+              <div class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-orange-400"></span><span class="text-sm"> ارتباط دیجیتال با مشتری: ارسال پیامک، ایمیل و اطلاع‌رسانی خودکار</span></div>
+            </div>
+          </div>
+
+          <div class="project-card glass-card rounded-2xl p-8 scale-in relative" style="transition-delay:0.2s">
+            <div class="photo-blur-wrapper aspect-video mb-6">
+              <img src="C:\Users\MetaPc\Desktop\New folder (8)\test.jpg" alt="MarketHub CRM">
+            </div>
+            <div class="p-6 relative z-10">
+              <div class="flex items-start gap-4 mb-6">
+                <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center flex-shrink-0">
+                  <span class="text-3xl">🏢</span>
+                </div>
+                <div>
+                  <h3 class="text-xl font-semibold text-orange-400">انبار داری  CRM</h3>
+                </div>
+              </div>
+              <p class="opacity-70 mb-6 leading-relaxed">
+                CRM انبارداری یک سیستم یکپارچه است که مدیریت موجودی کالا، پیگیری سفارش‌ها و ارتباط با مشتریان را همزمان انجام می‌دهد. این سیستم به کسب‌وکارها کمک می‌کند تا ورود و خروج کالا، موجودی لحظه‌ای و سفارش‌های مشتریان را به‌صورت دقیق کنترل کنند و تجربه مشتری را بهبود دهند.
+              </p>
+              <div class="space-y-3">
+                <div class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-orange-400"></span><span class="text-sm"> مدیریت موجودی و چند انبار</span></div>
+                <div class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-orange-400"></span><span class="text-sm">هشدار موجودی کم و برنامه‌ریزی سفارش مجدد </span></div>
+                <div class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-orange-400"></span><span class="text-sm">گزارش‌گیری سریع و تحلیلی از فروش و گردش کالا </span></div>
+                <div class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-orange-400"></span><span class="text-sm">یکپارچگی کامل بین فروش، CRM و انبارداری </span></div>
+              </div>
+              <div class="mt-4">
+                <span class="coming-soon-badge text-sm">در حال طراحی...</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Telegram Section -->
+    <section id="telegram" class="section grid-bg relative flex items-center justify-center px-4 py-20">
+      <div class="max-w-7xl w-full mx-auto">
+        <div class="text-center mb-12 fade-in">
+          <h2 class="text-3xl md:text-5xl font-bold mb-4" id="telegramTitle" style="text-shadow:0 0 10px var(--neon-purple),0 0 20px var(--neon-purple),0 0 40px var(--neon-purple)">
+            ربات‌های تلگرام
+          </h2>
+          <div class="cyber-line max-w-md mx-auto" style="background:linear-gradient(90deg,transparent,var(--neon-purple),transparent)"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+
+          <div class="project-card glass-card rounded-xl p-6 scale-in text-center cursor-pointer" style="transition-delay:0.1s">
+            <div class="w-16 h-16 rounded-full bg-gradient-to-br from-purple-500 to-indigo-500 flex items-center justify-center mx-auto mb-4">
+              <span class="text-2xl">🛒</span>
+            </div>
+            <h3 class="font-semibold text-purple-400 mb-2">ربات فروشگاهی</h3>
+            <p class="text-sm opacity-70">ربات فروشگاهی و سفارش آنلاین</p>
+          </div>
+
+          <div class="project-card glass-card rounded-xl p-6 scale-in text-center cursor-pointer" style="transition-delay:0.15s">
+            <div class="w-16 h-16 rounded-full bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center mx-auto mb-4">
+              <span class="text-2xl">📊</span>
+            </div>
+            <h3 class="font-semibold text-purple-400 mb-2">ربات  قیمت لحظه ای ارز و بورس</h3>
+            <p class="text-sm opacity-70">دریافت نرخ لحظه‌ای 
+              <br>
+              نمودار روند و هشدار تغییر قیمت  </p>
+          </div>
+
+          <div class="project-card glass-card rounded-xl p-6 scale-in text-center cursor-pointer" style="transition-delay:0.2s">
+            <div class="w-16 h-16 rounded-full bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center mx-auto mb-4">
+              <span class="text-2xl">🌐</span>
+            </div>
+            <h3 class="font-semibold text-purple-400 mb-2">ربات تشخیص محصول از تصویر </h3>
+            <p class="text-sm opacity-70">آپلود عکس محصول، ارائه نام و مشخصات
+<br>
+لینک خرید یا جایگزین مشابه</p>
+          </div>
+
+          <div class="project-card glass-card rounded-xl p-6 scale-in text-center cursor-pointer" style="transition-delay:0.25s">
+            <div class="w-16 h-16 rounded-full bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center mx-auto mb-4">
+              <span class="text-2xl">🤖</span>
+            </div>
+            <h3 class="font-semibold text-purple-400 mb-2"> ربات چت‌بات شخصی شرکت</h3>
+            <p class="text-sm opacity-70">پاسخ به سوالات متداول مشتریان</p>
+          </div>
+
+          <div class="project-card glass-card rounded-xl p-6 scale-in text-center cursor-pointer" style="transition-delay:0.3s">
+            <div class="w-16 h-16 rounded-full bg-gradient-to-br from-pink-500 to-rose-500 flex items-center justify-center mx-auto mb-4">
+              <span class="text-2xl">🤖</span>
+            </div>
+            <h3 class="font-semibold text-purple-400 mb-2">  ربات ساخت عکس و چت بات</h3>
+            <p class="text-sm opacity-70">تولید تصویر با هوش مصنوعی
+              <br>
+              چت هوشمند و تعاملی
+            </p>
+          </div>
+
+        </div>
+
+          <div class="cyber-line max-w-lg mx-auto mb-8"></div>
+
+      
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- JavaScript -->
+  <script>
+    // Theme Toggle
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      document.body.classList.toggle('light');
+    });
+
+    // Mobile Menu
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+      document.getElementById('mobileMenu').classList.toggle('flex');
+    });
+
+    // Skill bars animation on load
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.querySelectorAll('.skill-bar').forEach(bar => {
+          bar.style.width = bar.dataset.width;
+        });
+      }, 400);
+    });
+
+    // Intersection Observer for fade-ins
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        } else {
+          entry.target.classList.remove('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in, .fade-in-left, .fade-in-right, .scale-in').forEach(el => {
+      observer.observe(el);
+    });
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', e => {
+        e.preventDefault();
+        document.querySelector(anchor.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // Contact button example
+    document.getElementById('contactBtn')?.addEventListener('click', () => {
+      window.location.href = 'mailto:example@email.com';
+    });
+  </script>
+
+</body>
+</html>
